@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17592f">
+<meta name="description" content="ধানক্ষেতের একটি ছবি দিন, বৃদ্ধির ধাপ আর আজকের সেচের পানি জানুন।">
+<title>ধারা (DHARA): ছবি দেখে সেচের হিসাব</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="preload" href="assets/anek-bangla-bengali-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="assets/logo.svg" alt="" width="52" height="52">
+  <div><h1>ধারা <span lang="en">DHARA</span></h1><p>ধানের ছবি দিন, কতটুকু পানি লাগবে জানুন</p></div>
+</header>
+<main>
+  <section class="ask" aria-label="ছবি ও মৌসুম">
+    <button id="photo" class="photo" type="button">
+      <span class="empty">
+        <svg viewBox="0 0 48 48" width="68" aria-hidden="true"><path d="M6 15h9l4-6h10l4 6h9v25H6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <b>ধানের ছবি দিন</b><span>এখানে চাপুন</span>
+      </span>
+      <img id="preview" alt="আপনার দেওয়া ধানের ছবি" hidden>
+      <span id="change" class="change" hidden>ছবি বদলান</span>
+    </button>
+    <fieldset>
+      <legend>কোন মৌসুমের ধান?</legend>
+      <div class="seg">
+        <label><input type="radio" name="season" value="Boro"><span>বোরো <small lang="en">Boro</small></span></label>
+        <label><input type="radio" name="season" value="Aman"><span>আমন <small lang="en">Aman</small></span></label>
+      </div>
+      <p id="why" class="hint"></p>
+    </fieldset>
+    <div class="date"><label for="date">তারিখ</label><span id="dateText"></span><span class="pick">বদলান<input id="date" type="date" aria-label="তারিখ বদলান"></span><p id="dateWhy" class="hint"></p></div>
+    <button id="go" class="go" type="button"><span id="goText">বিশ্লেষণ করুন</span><i id="bar"></i></button>
+    <p id="err" class="err" role="alert" hidden></p>
+  </section>
+  <section id="out" class="out" aria-live="polite">
+    <div id="guide" class="guide">
+      <h2>যেভাবে ব্যবহার করবেন</h2>
+      <ol><li>দিনের আলোয় ক্ষেতের একটি পরিষ্কার ছবি দিন।</li><li>বোরো না আমন, মিলিয়ে নিন।</li><li>“বিশ্লেষণ করুন” চাপুন।</li></ol>
+    </div>
+    <div id="result" hidden>
+      <div class="stage">
+        <p class="lead" id="lead">ধান এখন যে ধাপে</p>
+        <h2 id="stage"></h2><p id="stageEn" class="en" lang="en"></p>
+        <p id="note" class="note" hidden></p>
+        <div id="bars" class="bars"></div>
+        <button id="anyway" class="plain" type="button" hidden>তবুও পানির হিসাব দেখুন</button>
+      </div>
+      <div id="water" class="water">
+        <svg class="wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C50 0 90 0 140 11S240 24 290 12 370 2 400 10V24H0Z"/></svg>
+        <p id="wLead"></p><p id="wBig" class="big"></p><p id="wSub"></p>
+        <button id="retry" class="plain light" type="button" hidden>আবার চেষ্টা করুন</button>
+        <div id="area" class="area"><label for="areaIn">জমির পরিমাণ</label>
+          <div><button type="button" id="less" aria-label="কমান">−</button><input id="areaIn" inputmode="decimal" value="১" autocomplete="off"><button type="button" id="more" aria-label="বাড়ান">+</button>
+          <select id="unit" aria-label="জমির একক"><option value="bigha">বিঘা</option><option value="shotok">শতক</option></select></div></div>
+      </div>
+      <details id="how"><summary>হিসাবটা কীভাবে হলো</summary><table><tbody id="rows"></tbody></table><p id="src"></p></details>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetT"><h2 id="sheetT">ছবি কোথা থেকে দেবেন?</h2>
+  <button type="button" id="cam"><svg viewBox="0 0 48 48" width="34" aria-hidden="true"><path d="M6 15h9l4-6h10l4 6h9v25H6z" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round"/><circle cx="24" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3.500"/></svg><span>ক্যামেরা<small>এখনই ছবি তুলুন</small></span></button>
+  <button type="button" id="gal"><svg viewBox="0 0 48 48" width="34" aria-hidden="true"><path d="M6 9h36v30H6zM6 33l11-11 9 9 6-6 10 9" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round"/><circle cx="33" cy="17" r="3" fill="currentColor"/></svg><span>গ্যালারি<small>আগের তোলা ছবি বাছুন</small></span></button>
+  <button type="button" class="x" data-close>বাতিল</button>
+</dialog>
+<dialog id="live"><video id="vid" playsinline muted></video><div><button type="button" class="x" data-close>বাতিল</button><button type="button" id="snap" class="go">ছবি তুলুন</button></div></dialog>
+<input id="fCam" type="file" accept="image/*" capture="environment" hidden>
+<input id="fGal" type="file" accept="image/*" hidden>
+<script src="assets/data.js"></script><script src="assets/exifr.js"></script><script src="app.js"></script>
+</body></html>
