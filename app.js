@@ -3,7 +3,7 @@ const NAMES = {
   S1: ['জমি তৈরি / চারা', 'Land preparation / Seedling'], S2: ['কুশি গজানো', 'Tillering'], S3: ['থোড় / ফুল', 'Heading / Flowering'],
   S4: ['ধান পাকছে', 'Ripening'], PRE: ['কাটার আগে', 'Pre-harvesting'], FALLOW: ['পতিত জমি', 'Off-season / Fallow'] };
 const SEASON = { Boro: 'বোরো', Aman: 'আমন' };
-const M2_BIGHA = 1337.8, SURE = 0.45, FLAT = 6;
+const M2_BIGHA = 1337.8, SURE = 0.5, FLAT = 6;
 const num = (v, d = 0) => v.toLocaleString('bn-BD', { minimumFractionDigits: d, maximumFractionDigits: d });
 const upTo = v => v.toLocaleString('bn-BD', { maximumFractionDigits: 2 });
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());

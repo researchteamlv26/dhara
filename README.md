@@ -11,4 +11,4 @@ DHARA (AUST) reads the rice growth stage from one field photo and turns it into 
 
 Run locally: `python3 -m http.server 8000`, then open http://localhost:8000
 
-To change the logo, replace `assets/logo.svg`.
+To change the logo, replace `assets/logo.png` and `assets/icon.png`.
