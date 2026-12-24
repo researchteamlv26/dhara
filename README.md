@@ -26,7 +26,7 @@ Most rice farmers in Bangladesh keep their fields flooded on a fixed routine, wh
 | **67 of 75 intervals** | between ruler readings explained by the water balance |
 | **6.11 t/ha** | FAO-33 Boro yield estimate; farmers reported about 6.0 |
 
-Accepted for oral presentation at IEEE ICCIT 2026 (Paper ID 1198).
+Presented at IEEE ICCIT 2026 (Paper ID 1198).
 
 ## The app
 
