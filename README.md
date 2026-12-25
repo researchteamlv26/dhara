@@ -6,7 +6,7 @@
 
 <p align="center">
 <a href="https://researchteamlv26.github.io/dhara/"><b>Open the app</b></a> |
-<a href="https://researchteamlv26.github.io/dhara/docs/Dhara_Poster_Final.pdf?v=5">Poster</a> |
+<a href="https://researchteamlv26.github.io/dhara/docs/Dhara_Poster_Final.pdf?v=6">Poster</a> |
 <a href="https://researchteamlv26.github.io/dhara/docs/DHARA_Defense_Slides.pdf">Slides</a> |
 <a href="https://researchteamlv26.github.io/dhara/docs/DHARA_Thesis_Report.pdf">Thesis report</a>
 </p>
@@ -93,11 +93,11 @@ This is a research project. The app gives advice; the farmer decides.
 
 | Document | Files |
 |---|---|
-| Poster | [PDF](https://researchteamlv26.github.io/dhara/docs/Dhara_Poster_Final.pdf?v=5) |
+| Poster | [PDF](https://researchteamlv26.github.io/dhara/docs/Dhara_Poster_Final.pdf?v=6) |
 | Defence slides | [PDF](https://researchteamlv26.github.io/dhara/docs/DHARA_Defense_Slides.pdf), [PowerPoint](docs/DHARA_Defense_Slides.pptx) |
 | Thesis report | [PDF](https://researchteamlv26.github.io/dhara/docs/DHARA_Thesis_Report.pdf) |
 
-[![DHARA poster](docs/images/poster-final-4.jpg)](https://researchteamlv26.github.io/dhara/docs/Dhara_Poster_Final.pdf?v=5)
+[![DHARA poster](docs/images/poster-final-5.jpg)](https://researchteamlv26.github.io/dhara/docs/Dhara_Poster_Final.pdf?v=6)
 
 ## Team
 
