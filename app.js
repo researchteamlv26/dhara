@@ -3,13 +3,13 @@ const NAMES = {
   S1: ['জমি তৈরি / চারা', 'Land preparation / Seedling'], S2: ['কুশি গজানো', 'Tillering'], S3: ['থোড় / ফুল', 'Heading / Flowering'],
   S4: ['ধান পাকছে', 'Ripening'], PRE: ['কাটার আগে', 'Pre-harvesting'], FALLOW: ['পতিত জমি', 'Off-season / Fallow'] };
 const SEASON = { Boro: 'বোরো', Aman: 'আমন' };
-const M2_BIGHA = 1337.8, SURE = 0.5, FLAT = 6;
+const M2_BIGHA = 1337.8, SURE = 0.5, MAYBE = 0.4, FLAT = 6;
 const num = (v, d = 0) => v.toLocaleString('bn-BD', { minimumFractionDigits: d, maximumFractionDigits: d });
 const upTo = v => v.toLocaleString('bn-BD', { maximumFractionDigits: 2 });
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
 const addDay = (s, n) => { const d = new Date(s + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const nice = s => new Intl.DateTimeFormat('bn-BD', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + 'T00:00Z'));
-const st = { url: null, px: null, date: today(), dateFrom: 'today', season: null, probs: null, stage: null, force: false, flat: false, busy: false, token: 0 };
+const st = { url: null, px: null, date: today(), dateFrom: 'today', season: null, probs: null, stage: null, flat: false, busy: false, token: 0 };
 
 /* ---------- model ---------- */
 let worker, ready, progress = 0, jobs = {}, seq = 0;
@@ -85,7 +85,7 @@ async function setPhoto(file) {
   const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
   if (st.probs) st.season = null;
   if (st.url) URL.revokeObjectURL(st.url);
-  st.px = g.getImageData(0, 0, c.width, c.height); st.url = url; st.probs = st.stage = null; st.force = false; st.token++;
+  st.px = g.getImageData(0, 0, c.width, c.height); st.url = url; st.probs = st.stage = null; st.token++;
   st.date = today(); st.dateFrom = 'today';
   try { // the camera writes local time; read it as text so no time zone shifts the day
     const x = await exifr.parse(file, { exif: true, reviveValues: false }), m = /^(\d{4})[:-](\d\d)[:-](\d\d)/.exec(x?.DateTimeOriginal || x?.CreateDate || '');
@@ -120,24 +120,24 @@ $('go').onclick = async () => {
   try {
     await ready; paintButton(); const r = await predict(st.px);
     if (token !== st.token) return;
-    st.probs = r.p; st.flat = r.sd < FLAT; st.force = false; st.stage = D.classes[r.p.indexOf(Math.max(...r.p))];
+    st.probs = r.p; st.flat = r.sd < FLAT; st.stage = D.classes[r.p.indexOf(Math.max(...r.p))];
     paintInputs(); paintStage(); await paintWater();
     $('out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: innerWidth < 860 ? 'start' : 'nearest' });
   } catch (e) {
     if (e.message === 'load') { startWorker(); fail('অ্যাপটি পুরো নামেনি। ইন্টারনেট দেখে আবার “বিশ্লেষণ করুন” চাপুন।'); } else fail('ছবিটি বিশ্লেষণ করা যায়নি। আবার চেষ্টা করুন।');
   } finally { st.busy = false; paintButton(); }
 };
-const unsure = () => !st.force && (st.flat || Math.max(...st.probs) < SURE);
+// The model only knows six rice stages, so a photo of anything else comes out with a low top score.
+const unsure = () => st.flat || Math.max(...st.probs) < SURE;
 function paintStage() {
-  const top = Math.max(...st.probs), u = unsure();
+  const top = Math.max(...st.probs), u = unsure(), notRice = u && (st.flat || top < MAYBE);
   $('guide').hidden = true; $('result').hidden = false;
   $('lead').textContent = u ? 'ছবি দেখে' : 'ধান এখন যে ধাপে';
-  $('stage').textContent = u ? 'নিশ্চিত হওয়া গেল না' : NAMES[st.stage][0]; $('stageEn').textContent = u ? '' : NAMES[st.stage][1];
+  $('stage').textContent = notRice ? 'ধানক্ষেত চেনা গেল না' : u ? 'নিশ্চিত হওয়া গেল না' : NAMES[st.stage][0]; $('stageEn').textContent = u ? '' : NAMES[st.stage][1];
   $('note').hidden = !(u || top < .6);
-  $('note').textContent = u ? 'ধানক্ষেতের একটি পরিষ্কার ছবি দিনের আলোয়, একটু কাছ থেকে তুলে আবার দিন।' : 'এই ফলটি পুরো নিশ্চিত নয়। আরেকটি ছবি দিয়ে মিলিয়ে নিন।';
-  $('anyway').hidden = !u || st.flat;
-  $('bars').hidden = st.flat;
-  $('bars').innerHTML = D.classes.map((c, i) => `<div class="b${c === st.stage && !u ? ' top' : ''}"><span>${NAMES[c][0]} <small lang="en">${NAMES[c][1]}</small></span><b>${num(st.probs[i] * 100)}%</b><div><i data-w="${st.probs[i] * 100}"></i></div></div>`).join('');
+  $('note').textContent = notRice ? 'এটি ধানক্ষেতের ছবি বলে মনে হচ্ছে না। ধানক্ষেতের একটি পরিষ্কার ছবি দিন।' : u ? 'ধানক্ষেতের একটি পরিষ্কার ছবি দিনের আলোয়, একটু কাছ থেকে তুলে আবার দিন।' : 'এই ফলটি পুরো নিশ্চিত নয়। আরেকটি ছবি দিয়ে মিলিয়ে নিন।';
+  $('again').hidden = !u; $('bars').hidden = u;
+  $('bars').innerHTML = D.classes.map((c, i) => `<div class="b${c === st.stage ? ' top' : ''}"><span>${NAMES[c][0]} <small lang="en">${NAMES[c][1]}</small></span><b>${num(st.probs[i] * 100)}%</b><div><i data-w="${st.probs[i] * 100}"></i></div></div>`).join('');
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.b i').forEach(i => i.style.width = i.dataset.w + '%')));
 }
 const toNum = s => parseFloat(String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/,/g, ''));
@@ -174,7 +174,7 @@ async function paintWater() {
     .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   $('src').textContent = `আবহাওয়া: ${w.src}, সাভার এলাকা। এটি গবেষণার মডেল; নতুন মাঠে পরীক্ষায় প্রতি ছবিতে ধাপ চেনার নির্ভুলতা ${num(D.acc * 100)}%।`;
 }
-$('anyway').onclick = () => { st.force = true; paintInputs(); paintStage(); paintWater(); };
+$('again').onclick = () => $('sheet').showModal();
 $('retry').onclick = paintWater;
 document.querySelectorAll('[name=season]').forEach(r => r.onchange = () => { st.season = r.value; paintInputs(); paintWater(); });
 $('date').onclick = e => { try { e.target.showPicker(); } catch {} };

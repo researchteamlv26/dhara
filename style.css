@@ -1,6 +1,6 @@
 @font-face{font-family:Anek;src:url(assets/anek-bangla-bengali-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
 @font-face{font-family:Anek;src:url(assets/anek-bangla-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
-:root{--field:#1d6b3a;--deep:#124626;--leaf:#dcefdc;--water:#1467c2;--grain:#f0b63a;--ink:#12291a;--soft:#4c6353}
+:root{color-scheme:only light;--field:#1d6b3a;--deep:#124626;--leaf:#dcefdc;--water:#1467c2;--grain:#f0b63a;--ink:#12291a;--soft:#4c6353}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--field);color:#fff;font:500 18px/1.5 Anek,"Noto Sans Bengali",sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:max(28px,env(safe-area-inset-bottom))}
 h1,h2,p,ol,fieldset{margin:0;padding:0;border:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}

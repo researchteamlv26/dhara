@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#17592f">
 <meta name="description" content="ধানক্ষেতের একটি ছবি দিন, বৃদ্ধির ধাপ আর আজকের সেচের পানি জানুন।">
 <title>ধারা (DHARA): ছবি দেখে সেচের হিসাব</title>
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/anek-bangla-bengali-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
@@ -49,7 +50,7 @@
         <h2 id="stage"></h2><p id="stageEn" class="en" lang="en"></p>
         <p id="note" class="note" hidden></p>
         <div id="bars" class="bars"></div>
-        <button id="anyway" class="plain" type="button" hidden>তবুও পানির হিসাব দেখুন</button>
+        <button id="again" class="plain" type="button" hidden>আরেকটি ছবি দিন</button>
       </div>
       <div id="water" class="water">
         <svg class="wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C50 0 90 0 140 11S240 24 290 12 370 2 400 10V24H0Z"/></svg>
@@ -72,5 +73,5 @@
 <dialog id="live"><video id="vid" playsinline muted></video><div><button type="button" class="x" data-close>বাতিল</button><button type="button" id="snap" class="go">ছবি তুলুন</button></div></dialog>
 <input id="fCam" type="file" accept="image/*" capture="environment" hidden>
 <input id="fGal" type="file" accept="image/*" hidden>
-<script src="assets/data.js"></script><script src="assets/exifr.js"></script><script src="app.js"></script>
+<script src="assets/data.js"></script><script src="assets/exifr.js"></script><script src="app.js?v=2"></script>
 </body></html>

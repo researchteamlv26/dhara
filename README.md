@@ -36,7 +36,7 @@ Presented at IEEE ICCIT 2026 (Paper ID 1198).
 2. Check the season: Boro (বোরো) or Aman (আমন).
 3. Tap **বিশ্লেষণ করুন** (Analyse).
 
-The app shows the growth stage as a bar chart, then the water needed in litres for your land. It is in Bangla and works on phones and laptops. The model runs inside the browser, so photos are never uploaded. When the model is less than 50% sure, it asks for a better photo first.
+The app shows the growth stage as a bar chart, then the water needed in litres for your land. It is in Bangla and works on phones and laptops. The model runs inside the browser, so photos are never uploaded. When the model is less than 50% sure, for example when the photo is not a rice field, it gives no advice and asks for another photo.
 
 ## How it works
 
